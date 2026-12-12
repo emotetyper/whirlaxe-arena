@@ -568,14 +568,15 @@ function drawEnemy(e){const a=Math.atan2(P.y-e.y,P.x-e.x),cx=Math.cos(a),ex=cx<-
  if(e.boss){for(const m of e.mech){if(m.k=='charge'&&m.w>0)wtext('!!',e.x,e.y-h/2-14,12,'#ff4a3a','center');if(m.k=='orbit')for(let k=0;k<e.orbN;k++){const o=e.oa+k*TAU/e.orbN;dsp(SP.orb,e.x+Math.cos(o)*(e.r+55),e.y+Math.sin(o)*(e.r+55))}}}
  if(e.burn>0){g.fillStyle='#ff7a2f';g.fillRect(snap(e.x)-PIX,snap(e.y-e.r)-PIX*2,PIX*2,PIX*2)}
  if(!e.boss&&e.hp<e.max){const bw=Math.round(e.r*1.6/PIX)*PIX,bx=snap(e.x)-bw/2,by=y+h+PIX;g.fillStyle='#000';g.fillRect(bx-PIX,by-PIX,bw+PIX*2,PIX*3);g.fillStyle='#8a2a2a';g.fillRect(bx,by,bw,PIX);g.fillStyle='#ff5a4a';g.fillRect(bx,by,Math.round(bw*Math.max(0,e.hp/e.max)/PIX)*PIX,PIX)}}
+const HS2=new Map();
+function heroSpin(rage,a){const st=Math.round((((a%TAU)+TAU)%TAU)/TAU*48)%48,k=rage+'|'+st;let o=HS2.get(k);if(!o){const c=heroFor(rage,0,0,0),N=Math.ceil(Math.hypot(c.width,c.height))+2;o=document.createElement('canvas');o.width=o.height=N;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.translate(N/2,N/2);x.rotate(st*TAU/48);x.drawImage(c,-c.width/2,-c.height/2);HS2.set(k,o)}return o}
 function drawHero(){const ws=wstat(),len=ws.len*P.reach,n=P.axes;
  for(let i=0;i<n;i++){const a0=P.a+i*TAU/n;for(let k=1;k<=12;k++){g.globalAlpha=.32*(1-k/13);g.fillStyle=ws.c;const aa=a0-k*.075;g.fillRect(snap(P.x+Math.cos(aa)*len)-PIX,snap(P.y+Math.sin(aa)*len)-PIX,PIX*2,PIX*2)}}
  g.globalAlpha=1;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(snap(P.x)-12,snap(P.y)+14,24,4);
  const D=[];for(let i=0;i<n;i++){const a=P.a+i*TAU/n;D.push({i,a,dx:Math.cos(a),dy:Math.sin(a)})}
  for(const o of D)pline(P.x+o.dx*12,P.y+o.dy*12-4,P.x+o.dx*(len-14),P.y+o.dy*(len-14),'#a8703c',6);
  /* whole body spins around his own axis: front > side > back > side */
- const q=Math.floor((((P.a*2)%TAU)+TAU)%TAU/TAU*4)%4,dir=q==0?0:q==2?1:2,fl=q==3?1:0,fr=Math.floor(t*12)%2;
- if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroFor(P.rage>0?1:0,fr,dir,fl),P.x,P.y);g.globalAlpha=1;
+ if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroSpin(P.rage>0?1:0,P.a),P.x,P.y);g.globalAlpha=1;
  for(const o of D){g.fillStyle='#2a1408';g.fillRect(snap(P.x+o.dx*14)-4,snap(P.y+o.dy*14-4)-4,8,8);g.fillStyle='#e0a878';g.fillRect(snap(P.x+o.dx*14)-2,snap(P.y+o.dy*14-4)-2,4,4)}
  for(const o of D){const idx=Math.round((((o.a%TAU)+TAU)%TAU)/TAU*24)%24;dsp(headSpr(ws.c,idx),P.x+o.dx*(len-24),P.y+o.dy*(len-24))}}
 function drawHUD(){g.setTransform(DPR*HS,0,0,DPR*HS,0,0);g.imageSmoothingEnabled=false;
