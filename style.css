@@ -1,3 +1,4 @@
+
 :root{color-scheme:dark;--bg:#14201c;--panel:#20312b;--fg:#f1ead8;--mute:#9fb3a8;--gold:#ffbf3f;--px:'Press Start 2P',ui-monospace,Menlo,Consolas,monospace}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}

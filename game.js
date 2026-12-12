@@ -1,3 +1,4 @@
+
 const cv=document.getElementById('c'),ov=document.getElementById('ov');
 let g=cv.getContext('2d');
 const PIX=2,TAU=Math.PI*2,MAXW=1000,rnd=(a,b)=>a+Math.random()*(b-a),snap=v=>Math.round(v/PIX)*PIX;
@@ -362,6 +363,13 @@ function heroSpr(rage,f,dir){const P1=rage?{tun:['#d94a4a','#f27a7a','#8e2020']}
   A.ell(4,12,3,2,'fur',1);
   A.ell(10,7,5,5,'skin');A.ell(10,11,4,2,'beard');A.ell(10,4,5.5,2.8,'iron');A.rect(9,5,2,3,'iron');
   A.line(4,4,1,1,'bone',1,2);A.line(15,4,18,1,'bone',0,2);A.pt(1,0,'bone',1);A.rect(7,7,2,1,'ey');A.rect(11,7,2,1,'ey')}})}
+function heroTop(rage){const T={tun:rage?['#d94a4a','#f27a7a','#8e2020']:['#3d7bd9','#6aa1f0','#244f94']};
+ return pxArt(20,20,pl(Object.assign({boot:['#5a3a22','#7a5232','#3a2414'],fur:['#a8703c','#c99058','#6e4520'],beard:['#c0652b','#e08a45','#8a4318'],iron:['#9aa7b3','#cfd8dc','#66737f'],ey:[rage?'#ffe14a':'#1a1020']},T)),A=>{
+  A.rect(6,16,3,3,'boot');A.rect(11,16,3,3,'boot');A.ell(10,12,6,5,'tun');A.ell(10,11,9,3.2,'fur');
+  A.ell(10,15.5,3,2,'beard');A.ell(10,9.5,5.2,5,'iron');A.rect(9,12,2,3,'iron');A.rect(8,8,4,1,'iron');
+  A.line(5,8,2,5,'bone',0,2);A.line(14,8,17,5,'bone',0,2);A.pt(1,4,'bone',1);A.rect(7,11,2,1,'ey');A.rect(11,11,2,1,'ey')})}
+const HR=new Map();
+function heroRot(rage,a){const st=Math.round((((a%TAU)+TAU)%TAU)/TAU*32)%32,k=rage+'|'+st;let o=HR.get(k);if(!o){const c=heroTop(rage),N=Math.ceil(Math.hypot(c.width,c.height))+2;o=document.createElement('canvas');o.width=o.height=N;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.translate(N/2,N/2);x.rotate(st*TAU/32);x.drawImage(c,-c.width/2,-c.height/2);HR.set(k,o)}return o}
 const HC=new Map();
 function heroFor(rage,f,dir,fl){const k=rage+'|'+f+'|'+dir+'|'+fl;let c=HC.get(k);if(!c){c=heroSpr(rage,f,dir);if(fl){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(c,0,0);c=o}HC.set(k,c)}return c}
 // baked sprites
@@ -561,17 +569,15 @@ function drawEnemy(e){const a=Math.atan2(P.y-e.y,P.x-e.x),cx=Math.cos(a),ex=cx<-
  if(e.burn>0){g.fillStyle='#ff7a2f';g.fillRect(snap(e.x)-PIX,snap(e.y-e.r)-PIX*2,PIX*2,PIX*2)}
  if(!e.boss&&e.hp<e.max){const bw=Math.round(e.r*1.6/PIX)*PIX,bx=snap(e.x)-bw/2,by=y+h+PIX;g.fillStyle='#000';g.fillRect(bx-PIX,by-PIX,bw+PIX*2,PIX*3);g.fillStyle='#8a2a2a';g.fillRect(bx,by,bw,PIX);g.fillStyle='#ff5a4a';g.fillRect(bx,by,Math.round(bw*Math.max(0,e.hp/e.max)/PIX)*PIX,PIX)}}
 function drawHero(){const ws=wstat(),len=ws.len*P.reach,n=P.axes;
- for(let i=0;i<n;i++){const a0=P.a+i*TAU/n;g.globalAlpha=1;for(let k=1;k<=12;k++){g.globalAlpha=.32*(1-k/13);g.fillStyle=ws.c;const aa=a0-k*.075;g.fillRect(snap(P.x+Math.cos(aa)*len)-PIX,snap(P.y+Math.sin(aa)*len)-PIX,PIX*2,PIX*2)}}
- g.globalAlpha=1;
- g.fillStyle='rgba(0,0,0,.3)';g.fillRect(snap(P.x)-12,snap(P.y)+14,24,4);
- const sp=Math.hypot(P.vx,P.vy),mv=sp>30&&Math.floor(t*10)%2?1:0;if(sp>30){const ca=P.vx/sp,sa=P.vy/sp;if(Math.abs(ca)>.6){P.fd=2;P.fl=ca<0?1:0}else{P.fd=sa>0?0:1}}
- const part=i=>{const a=P.a+i*TAU/n,dx=Math.cos(a),dy=Math.sin(a),hx=P.x+dx*17,hy=P.y+dy*17;
-  pline(P.x+dx*10,P.y+dy*10,P.x+dx*(len-14),P.y+dy*(len-14),'#a8703c',6);
-  if(i<2){const sx=P.x+dx*6,sy=P.y-3+dy*3;pline(sx,sy,hx,hy,'#2a1408',8);pline(sx,sy,hx,hy,'#f2c29b',4);g.fillStyle='#2a1408';g.fillRect(snap(hx)-5,snap(hy)-5,10,10);g.fillStyle='#e0a878';g.fillRect(snap(hx)-3,snap(hy)-3,6,6);g.fillStyle='#f2c29b';g.fillRect(snap(hx)-3,snap(hy)-3,4,2)}
-  const idx=Math.round((((a%TAU)+TAU)%TAU)/TAU*24)%24;dsp(headSpr(ws.c,idx),P.x+dx*(len-24),P.y+dy*(len-24))};
- for(let i=0;i<n;i++)if(Math.sin(P.a+i*TAU/n)<0)part(i);
- if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroFor(P.rage>0?1:0,mv,P.fd||0,P.fd==2?P.fl||0:0),P.x,P.y);g.globalAlpha=1;
- for(let i=0;i<n;i++)if(Math.sin(P.a+i*TAU/n)>=0)part(i)}
+ for(let i=0;i<n;i++){const a0=P.a+i*TAU/n;for(let k=1;k<=12;k++){g.globalAlpha=.32*(1-k/13);g.fillStyle=ws.c;const aa=a0-k*.075;g.fillRect(snap(P.x+Math.cos(aa)*len)-PIX,snap(P.y+Math.sin(aa)*len)-PIX,PIX*2,PIX*2)}}
+ g.globalAlpha=1;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(snap(P.x)-12,snap(P.y)+14,24,4);
+ const D=[];for(let i=0;i<n;i++){const a=P.a+i*TAU/n;D.push({i,a,dx:Math.cos(a),dy:Math.sin(a)})}
+ for(const o of D)pline(P.x+o.dx*12,P.y+o.dy*12-4,P.x+o.dx*(len-14),P.y+o.dy*(len-14),'#a8703c',6);
+ /* whole body spins around his own axis: front > side > back > side */
+ const q=Math.floor((((P.a*2)%TAU)+TAU)%TAU/TAU*4)%4,dir=q==0?0:q==2?1:2,fl=q==3?1:0,fr=Math.floor(t*12)%2;
+ if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroFor(P.rage>0?1:0,fr,dir,fl),P.x,P.y);g.globalAlpha=1;
+ for(const o of D){g.fillStyle='#2a1408';g.fillRect(snap(P.x+o.dx*14)-4,snap(P.y+o.dy*14-4)-4,8,8);g.fillStyle='#e0a878';g.fillRect(snap(P.x+o.dx*14)-2,snap(P.y+o.dy*14-4)-2,4,4)}
+ for(const o of D){const idx=Math.round((((o.a%TAU)+TAU)%TAU)/TAU*24)%24;dsp(headSpr(ws.c,idx),P.x+o.dx*(len-24),P.y+o.dy*(len-24))}}
 function drawHUD(){g.setTransform(DPR*HS,0,0,DPR*HS,0,0);g.imageSmoothingEnabled=false;
  const HW=W/HS,L=Math.round(4+SA.l/HS),T=Math.round(4+SA.t/HS),RT=Math.round(HW-4-SA.r/HS),bw=Math.max(40,Math.min(80,Math.floor(RT-L-52))),hpf=Math.max(0,P.hp/P.max);
  g.fillStyle='#000';g.fillRect(L-1,T-1,bw+2,9);g.fillStyle='#5a1a1a';g.fillRect(L,T,bw,7);g.fillStyle='#e8544a';g.fillRect(L,T,Math.round(bw*hpf),7);g.fillStyle='#ff8a80';g.fillRect(L,T,Math.round(bw*hpf),1);
