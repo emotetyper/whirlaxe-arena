@@ -565,14 +565,8 @@ function drawHero(){const ws=wstat(),len=ws.len*P.reach,n=P.axes;
  for(let i=0;i<n;i++){const a0=P.a+i*TAU/n;g.globalAlpha=1;for(let k=1;k<=12;k++){g.globalAlpha=.32*(1-k/13);g.fillStyle=ws.c;const aa=a0-k*.075;g.fillRect(snap(P.x+Math.cos(aa)*len)-PIX,snap(P.y+Math.sin(aa)*len)-PIX,PIX*2,PIX*2)}}
  g.globalAlpha=1;
  g.fillStyle='rgba(0,0,0,.3)';g.fillRect(snap(P.x)-12,snap(P.y)+14,24,4);
- const sp=Math.hypot(P.vx,P.vy),mv=sp>30&&Math.floor(t*10)%2?1:0;if(sp>30){const ca=P.vx/sp,sa=P.vy/sp;if(Math.abs(ca)>.6){P.fd=2;P.fl=ca<0?1:0}else{P.fd=sa>0?0:1}}
- const part=i=>{const a=P.a+i*TAU/n,dx=Math.cos(a),dy=Math.sin(a),hx=P.x+dx*17,hy=P.y+dy*17;
-  pline(P.x+dx*10,P.y+dy*10,P.x+dx*(len-14),P.y+dy*(len-14),'#a8703c',6);
-  if(i<2){const sx=P.x+dx*6,sy=P.y-3+dy*3;pline(sx,sy,hx,hy,'#2a1408',8);pline(sx,sy,hx,hy,'#f2c29b',4);g.fillStyle='#2a1408';g.fillRect(snap(hx)-5,snap(hy)-5,10,10);g.fillStyle='#e0a878';g.fillRect(snap(hx)-3,snap(hy)-3,6,6);g.fillStyle='#f2c29b';g.fillRect(snap(hx)-3,snap(hy)-3,4,2)}
-  const idx=Math.round((((a%TAU)+TAU)%TAU)/TAU*24)%24;dsp(headSpr(ws.c,idx),P.x+dx*(len-24),P.y+dy*(len-24))};
- for(let i=0;i<n;i++)if(Math.sin(P.a+i*TAU/n)<0)part(i);
- if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroFor(P.rage>0?1:0,mv,P.fd||0,P.fd==2?P.fl||0:0),P.x,P.y);g.globalAlpha=1;
- for(let i=0;i<n;i++)if(Math.sin(P.a+i*TAU/n)>=0)part(i)}
+ for(let i=0;i<n;i++){const a=P.a+i*TAU/n,dx=Math.cos(a),dy=Math.sin(a);pline(P.x+dx*14,P.y+dy*14,P.x+dx*(len-14),P.y+dy*(len-14),'#a8703c',6);const idx=Math.round((((a%TAU)+TAU)%TAU)/TAU*24)%24;dsp(headSpr(ws.c,idx),P.x+dx*(len-24),P.y+dy*(len-24))}
+ const sp=Math.hypot(P.vx,P.vy),mv=sp>30&&Math.floor(t*10)%2?1:0;if(sp>30){const ca=P.vx/sp,sa=P.vy/sp;if(Math.abs(ca)>.6){P.fd=2;P.fl=ca<0?1:0}else{P.fd=sa>0?0:1}}if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroFor(P.rage>0?1:0,mv,P.fd||0,P.fd==2?P.fl||0:0),P.x,P.y);g.globalAlpha=1}
 function drawHUD(){g.setTransform(DPR*HS,0,0,DPR*HS,0,0);g.imageSmoothingEnabled=false;
  const HW=W/HS,L=Math.round(4+SA.l/HS),T=Math.round(4+SA.t/HS),RT=Math.round(HW-4-SA.r/HS),bw=Math.max(40,Math.min(80,Math.floor(RT-L-52))),hpf=Math.max(0,P.hp/P.max);
  g.fillStyle='#000';g.fillRect(L-1,T-1,bw+2,9);g.fillStyle='#5a1a1a';g.fillRect(L,T,bw,7);g.fillStyle='#e8544a';g.fillRect(L,T,Math.round(bw*hpf),7);g.fillStyle='#ff8a80';g.fillRect(L,T,Math.round(bw*hpf),1);
