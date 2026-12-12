@@ -576,9 +576,11 @@ function drawHero(){const ws=wstat(),len=ws.len*P.reach,n=P.axes;
  const D=[];for(let i=0;i<n;i++){const a=P.a+i*TAU/n;D.push({i,a,dx:Math.cos(a),dy:Math.sin(a)})}
  for(const o of D)pline(P.x+o.dx*12,P.y+o.dy*12-4,P.x+o.dx*(len-14),P.y+o.dy*(len-14),'#a8703c',6);
  /* whole body spins around his own axis: front > side > back > side */
- /* body turns in step with axe 0: right=side, down=front, left=side(flipped), up=back */
- const q=Math.round((((P.a%TAU)+TAU)%TAU)/(TAU/4))%4,dir=q==1?0:q==3?1:2,fl=q==2?1:0,fr=Math.floor(t*12)%2;
- if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroFor(P.rage>0?1:0,fr,dir,fl),P.x,P.y);g.globalAlpha=1;
+ /* continuous turn about his vertical axis, locked to axe 0: down=front, right/left=side, up=back */
+ const ph=P.a-TAU/4,c=Math.cos(ph),sn=Math.sin(ph),fr=Math.floor(t*12)%2;let dir,fl=0,k;
+ if(Math.abs(c)>=Math.abs(sn)){dir=c>0?0:1;k=Math.abs(c)}else{dir=2;fl=sn>0?1:0;k=Math.abs(sn)}
+ const im=heroFor(P.rage>0?1:0,fr,dir,fl),wpx=Math.max(4,Math.round(im.width*(.55+.45*k)));
+ if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;{const w=wpx*PIX,h=im.height*PIX;g.drawImage(im,snap(P.x-w/2),snap(P.y-h/2),w,h)}g.globalAlpha=1;
  for(const o of D){g.fillStyle='#2a1408';g.fillRect(snap(P.x+o.dx*14)-4,snap(P.y+o.dy*14-4)-4,8,8);g.fillStyle='#e0a878';g.fillRect(snap(P.x+o.dx*14)-2,snap(P.y+o.dy*14-4)-2,4,4)}
  for(const o of D){const idx=Math.round((((o.a%TAU)+TAU)%TAU)/TAU*24)%24;dsp(headSpr(ws.c,idx),P.x+o.dx*(len-24),P.y+o.dy*(len-24))}}
 function drawHUD(){g.setTransform(DPR*HS,0,0,DPR*HS,0,0);g.imageSmoothingEnabled=false;
