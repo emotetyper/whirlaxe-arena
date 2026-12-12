@@ -525,20 +525,20 @@ function take(o){if(o.k=='tres'){treasure();return}
  if(o.k=='chest'){pend+=2;say('Boss chest: 2 free upgrades');sfx('chest')}
  if(o.k=='w'){P.edge[o.v]=Math.min(60*P.em,P.edge[o.v]+30*P.em);P.last=o.v;sfx('pick',o.v);say(TR[o.v].n+' for '+Math.ceil(P.edge[o.v])+'s')}}
 const UP={
- pow:{n:'Sharper blades',d:l=>'+8% damage',f:l=>P.pow+=.08},
- reach:{n:'Longer handles',d:l=>'+4% reach',f:l=>P.reach+=.04},
- spin:{n:'Faster spin',d:l=>'+4% spin speed',f:l=>P.spin+=.04},
- boots:{n:'Swift boots',d:l=>'+4% move speed',f:l=>P.spd+=8},
- hide:{n:'Thick hide',d:l=>'+12 max health and heal that much',f:l=>{P.max+=12;P.hp+=12}},
+ pow:{n:'Sharper blades',d:l=>'+12% damage',f:l=>P.pow+=.12},
+ reach:{n:'Longer handles',d:l=>'+6% reach',f:l=>P.reach+=.06},
+ spin:{n:'Faster spin',d:l=>'+6% spin speed',f:l=>P.spin+=.06},
+ boots:{n:'Swift boots',d:l=>'+6% move speed',f:l=>P.spd+=12},
+ hide:{n:'Thick hide',d:l=>'+18 max health and heal that much',f:l=>{P.max+=18;P.hp+=18}},
  throw:{n:'Throwing axe',d:l=>l==1?'Throws an axe at the nearest enemy':'Throws a little faster',f:l=>P.throw++},
- regen:{n:'Troll blood',d:l=>'Regain +0.5 health per second',f:l=>P.regen+=.5},
- loot:{n:'Loot sense',d:l=>'+30% gem pull range',f:l=>P.mag+=25}};
+ regen:{n:'Troll blood',d:l=>'Regain +0.8 health per second',f:l=>P.regen+=.8},
+ loot:{n:'Loot sense',d:l=>'+45% gem pull range',f:l=>P.mag+=38}};
 const EVO={
  whirl:{n:'Whirlwind',need:{spin:3,reach:3},d:'Gain 1 more axe (3 total)',f:()=>P.axes+=1},
- frenzy:{n:'Blood frenzy',need:{pow:3,regen:2},d:'Every kill heals 0.5 health',f:()=>P.vamp+=.5},
+ frenzy:{n:'Blood frenzy',need:{pow:3,regen:2},d:'Every kill heals 0.8 health',f:()=>P.vamp+=.8},
  fan:{n:'Axe fan',need:{throw:2,pow:3},d:'Throw three axes at once',f:()=>P.fan=3},
- iron:{n:'Iron skin',need:{hide:3,regen:2},d:'Take 15% less damage',f:()=>P.armor=Math.min(P.armor,.85)},
- greed:{n:'Gem storm',need:{loot:2,boots:3},d:'+25% XP from gems',f:()=>P.xpm+=.25}};
+ iron:{n:'Iron skin',need:{hide:3,regen:2},d:'Take 20% less damage',f:()=>P.armor=Math.min(P.armor,.8)},
+ greed:{n:'Gem storm',need:{loot:2,boots:3},d:'+35% XP from gems',f:()=>P.xpm+=.35}};
 function show(html){ov.innerHTML='<div class="box">'+html+'</div>';ov.hidden=false}
 function btn(label,fn,cls){const b=document.createElement('button');b.innerHTML=label;b.onclick=fn;if(cls)b.className=cls;ov.firstChild.appendChild(b);return b}
 function resume(){ov.hidden=true;state='play';stick=null;for(const k in keys)delete keys[k]}
