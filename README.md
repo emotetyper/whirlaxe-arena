@@ -1,14 +1,14 @@
 # Whirlaxe Arena
 
-A retro pixel-art survival game. You are Brannoch, the last axe-warden of Emberfall. Spin your axes, cut down demons, and fight through 100 realms to take back the stolen Sunstone.
+A retro pixel-art survival game. You are Brannoch, the last axe-warden of Emberfall. Spin your axes, cut down demons, and fight through ten realms and face the Devil to take back the stolen Sunstone.
 
 Plays in any browser, on desktop and phone. No build step and no dependencies.
 
 ## Features
 - Auto-spinning axes. Temporary axe edges (fire, frost, storm, great blade) drop during waves.
 - Stacking level-up upgrades and evolutions.
-- 10 demon types with a new one every wave, plus a procedurally drawn boss with its own mechanics every 10 waves (100 bosses).
-- 12 pixel-art biomes, a new huge map every 10 waves, up to wave 1000.
+- 10 demon types with a new one every wave, plus a hand-designed boss with its own mechanics every 10 waves (10 bosses, then the Devil).
+- 12 pixel-art biomes, a new huge map every 10 waves, up to wave 100.
 - A story in five acts, with Emberfall relics hidden on every map.
 - Towers, healing shrines and altars. Rift portals (about 50% of maps) lead to a three-round treasure dungeon with special run-long items.
 - Original sound effects and music made in code (Web Audio), with a mute button.
